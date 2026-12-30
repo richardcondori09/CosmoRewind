@@ -106,16 +106,20 @@ export function MilestoneCard({ milestone, isFocused, focusRef, isRewindActive =
       {milestone.comment && (
         <aside
           className={cn(
-            'mt-4 rounded-2xl border px-5 py-4 transition-all duration-500 lg:mt-0',
+            'mt-4 transition-all duration-700 ease-out lg:mt-0',
             isFocused
-              ? 'border-turq-400/30 bg-night-900/90 text-pearl-100 shadow-[0_12px_32px_-12px_rgba(46,196,182,0.25)]'
-              : 'border-white/[0.06] bg-night-900/40 text-pearl-300',
+              ? 'translate-x-0 opacity-100'
+              : 'translate-x-2 opacity-40',
           )}
         >
-          <p className="font-mono text-[10px] tracking-[0.25em] text-turq-400 uppercase">
-            Nota del stream
-          </p>
-          <p className="mt-2 text-sm leading-relaxed italic">
+          <p
+            className={cn(
+              'line-clamp-2 font-display text-base leading-snug font-medium tracking-tight italic transition-colors duration-500 sm:text-lg',
+              isFocused
+                ? 'bg-gradient-to-r from-pearl-100 via-turq-200 to-pearl-200 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(46,196,182,0.25)]'
+                : 'text-pearl-400',
+            )}
+          >
             “{milestone.comment}”
           </p>
         </aside>

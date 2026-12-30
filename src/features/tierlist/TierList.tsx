@@ -101,8 +101,8 @@ export function TierList() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Tu ranking"
-          title="Ordena la cinta a tu manera"
-          lead="Arrastra cada portada a su fila, o haz clic en una tarjeta y luego en el destino. Renombra las filas con el lápiz y añade hasta 8 tiers a tu gusto. Solo animes, desde su propio pool."
+          title="Elabora tu propia tierlist"
+          lead="Arrastra o haz clic para ordenar los animes a tu gusto."
         />
 
         <div className="mx-auto mt-12 max-w-5xl" data-reveal>
