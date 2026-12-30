@@ -1,5 +1,7 @@
 import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
 import { site } from '@/config/site';
+import { shortAnimeTitle } from '@/domain/animes/anime';
+import { REAL_ANIMES } from '@/data/animes';
 import type { CompetitionItem } from '@/domain/animes/competition';
 import type { TierId } from '@/domain/animes/competition';
 
@@ -9,6 +11,10 @@ import type { TierId } from '@/domain/animes/competition';
  * de Tailwind v4 (y los filtros/backdrop-blur) pueden rasterizar a negro.
  * Nada de sombras pesadas ni filtros: fondo plano índigo noche + acentos sólidos.
  */
+const COVER_BY_TITLE = new Map(
+  REAL_ANIMES.filter((a) => a.coverImage).map((a) => [shortAnimeTitle(a), a.coverImage as string]),
+);
+
 const INK = '#F2F0E9';
 const MUTED = '#A8A9B8';
 const TURQ = '#2EC4B6';
@@ -296,8 +302,46 @@ export const ShareSummaryCard = forwardRef<HTMLDivElement, Props>(function Share
             >
               {group.label}
             </div>
-            <div style={{ flex: 1, padding: '10px 14px', fontSize: 13.5, lineHeight: 1.55, color: group.names.length ? INK : MUTED }}>
-              {group.names.length ? group.names.join('  ·  ') : '—'}
+            <div style={{ flex: 1, padding: '10px 14px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, fontSize: 13, lineHeight: 1.4, color: group.names.length ? INK : MUTED }}>
+              {group.names.length ? (
+                group.names.map((name) => {
+                  const cover = !hideImages ? COVER_BY_TITLE.get(name) : undefined;
+                  return (
+                    <span
+                      key={name}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 7,
+                        padding: cover ? '3px 9px 3px 3px' : '4px 9px',
+                        borderRadius: 8,
+                        backgroundColor: 'rgba(255,255,255,0.04)',
+                        border: `1px solid ${LINE}`,
+                        color: INK,
+                        fontSize: 12,
+                        fontWeight: 500,
+                      }}
+                    >
+                      {cover && (
+                        <img
+                          src={cover}
+                          alt=""
+                          style={{
+                            width: 32,
+                            height: 44,
+                            objectFit: 'cover',
+                            borderRadius: 5,
+                            flexShrink: 0,
+                          }}
+                        />
+                      )}
+                      <span>{name}</span>
+                    </span>
+                  );
+                })
+              ) : (
+                '—'
+              )}
             </div>
           </div>
         ))}

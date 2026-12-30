@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type DragEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type DragEvent } from 'react';
 import { ArrowLeft, MousePointerClick, PencilLine, Plus, RotateCcw } from 'lucide-react';
 import { MAX_TIERS, type TierId } from '@/domain/animes/competition';
 import { useCompetition } from '@/state/competition/CompetitionContext';
@@ -84,13 +84,40 @@ export function TierList() {
     setSelectedId(null);
   };
 
-  const renderChip = (item: (typeof items)[number]) => (
+  const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    if (!isDragging) return;
+    const onDragOverWindow = (e: globalThis.DragEvent): void => {
+      const edge = 96;
+      if (e.clientY < edge) {
+        window.scrollBy({ top: -18, behavior: 'auto' });
+      } else if (e.clientY > window.innerHeight - edge) {
+        window.scrollBy({ top: 18, behavior: 'auto' });
+      }
+    };
+    const stopDrag = (): void => setIsDragging(false);
+    window.addEventListener('dragover', onDragOverWindow);
+    window.addEventListener('dragend', stopDrag);
+    window.addEventListener('drop', stopDrag);
+    return () => {
+      window.removeEventListener('dragover', onDragOverWindow);
+      window.removeEventListener('dragend', stopDrag);
+      window.removeEventListener('drop', stopDrag);
+    };
+  }, [isDragging]);
+
+  const renderChip = (item: (typeof items)[number], compact = false) => (
     <AnimeChip
       key={item.id}
       item={item}
       selected={selectedId === item.id}
+      compact={compact}
       onSelect={toggleSelect}
-      onDragStart={handleDragStart}
+      onDragStart={(e, id) => {
+        setIsDragging(true);
+        handleDragStart(e, id);
+      }}
     />
   );
 
@@ -155,7 +182,7 @@ export function TierList() {
                   if (selectedId) assign(selectedId, tierId);
                 }}
               >
-                {(byTier.get(tier.id) ?? []).map(renderChip)}
+                {(byTier.get(tier.id) ?? []).map((item) => renderChip(item, true))}
               </TierRow>
             ))}
           </div>
@@ -193,7 +220,7 @@ export function TierList() {
                   Todo clasificado ▸ GG
                 </span>
               ) : (
-                pool.map(renderChip)
+                pool.map((item) => renderChip(item, false))
               )}
             </div>
           </div>

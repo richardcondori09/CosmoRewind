@@ -43,7 +43,7 @@ interface ConnectorPath {
  * flotante con ambas miniaturas: la miniatura abre el vídeo y el check
  * hace avanzar AL INSTANTE (sin pre-confirmación).
  */
-export function WorldCupBracket({ kind, bracket, excluded, entryByItemId, coverByAnimeId, onPick, onReshuffle }: Props) {
+export function WorldCupBracket({ kind, bracket, excluded: _excluded, entryByItemId, coverByAnimeId, onPick, onReshuffle }: Props) {
   const [hoveredMatchId, setHoveredMatchId] = useState<string | null>(null);
   const [duelMatchId, setDuelMatchId] = useState<string | null>(null);
   const [playingItemId, setPlayingItemId] = useState<string | null>(null);
@@ -276,12 +276,6 @@ export function WorldCupBracket({ kind, bracket, excluded, entryByItemId, coverB
           </div>
         </div>
       </div>
-
-      {excluded.length > 0 && (
-        <p className="mt-3 text-center font-mono text-[10px] tracking-[0.18em] text-pearl-400/80 uppercase">
-          Fuera del cuadro por sorteo: {excluded.map((i) => `${i.subtitle} · ${i.title}`).join('  ·  ')}
-        </p>
-      )}
 
       {/* Ventana flotante del duelo (hover resalta, clic abre; check = avanza).
           Portal a <body>: los ancestros con transform de GSAP anclarían el

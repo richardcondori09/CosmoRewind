@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Sparkles } from 'lucide-react';
 import { gsap } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/cn';
+import { shortAnimeTitle } from '@/domain/animes/anime';
+import { REAL_ANIMES } from '@/data/animes';
 import type { IMilestoneRepository } from '@/domain/rewind/milestone';
 import { useCenterFocus } from '@/hooks/useCenterFocus';
 import { useAudio } from '@/state/audio/AudioContext';
@@ -43,17 +46,18 @@ export function RewindTimeline({ repository }: { repository: IMilestoneRepositor
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rewindPlaying]);
 
-  // Fin de clip durante el Rewind → siguiente (con scroll) o corte total al acabar el último.
+  // Fin de clip durante el Rewind → siguiente (con scroll) o cierre al acabar el último.
   const handleClipEnded = useCallback(
     (index: number): void => {
       if (index < milestones.length - 1) {
         setActiveIndex(index + 1);
         scrollToMilestone(index + 1);
       } else {
+        scroll.scrollTo('#rewind-finale');
         finishRewind();
       }
     },
-    [milestones.length, finishRewind, scrollToMilestone],
+    [milestones.length, finishRewind, scrollToMilestone, scroll],
   );
 
   const focusedId = rewindPlaying ? milestones[activeIndex]?.id : ioFocusedId;
@@ -125,6 +129,53 @@ export function RewindTimeline({ repository }: { repository: IMilestoneRepositor
                 />
               </li>
             ))}
+
+            <li id="rewind-finale" className="relative list-none pl-14 sm:pl-20">
+              <span
+                aria-hidden
+                className="absolute top-8 left-0 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-turq-400 bg-turq-400/20 text-turq-300 shadow-[0_0_16px_rgba(46,196,182,0.5)]"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden />
+              </span>
+
+              <div className="overflow-hidden rounded-3xl border border-turq-400/30 bg-matte-900/90 p-6 shadow-[0_24px_60px_-16px_rgba(46,196,182,0.22)] sm:p-8">
+                <p className="font-mono text-[11px] tracking-[0.3em] text-turq-300 uppercase">
+                  Fin del rewind · 18 animes en directo
+                </p>
+                <h3 className="text-glow-turq mt-2 font-display text-2xl font-bold text-pearl-100 sm:text-3xl">
+                  Gracias por ser parte de esta comunidad
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm text-pearl-300">
+                  Cada reacción, cada debate en el chat y cada episodio compartido hicieron inolvidable este año.
+                </p>
+
+                <div className="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-9 sm:gap-2.5">
+                  {REAL_ANIMES.slice(0, 18).map((anime) => {
+                    const title = shortAnimeTitle(anime);
+                    return (
+                      <div
+                        key={anime.id}
+                        title={title}
+                        className="group relative aspect-[3/4] overflow-hidden rounded-lg border border-white/10 bg-night-800"
+                      >
+                        {anime.coverImage ? (
+                          <img
+                            src={anime.coverImage}
+                            alt={title}
+                            loading="lazy"
+                            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-white/25">
+                            {title.charAt(0)}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </li>
           </ol>
         </div>
       </div>

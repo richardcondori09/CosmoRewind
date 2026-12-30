@@ -170,15 +170,17 @@ export function BracketTournament() {
               Tu pool tiene menos de 2 animes: ábrelo con «Edición de pool» y añade más para montar el torneo.
             </p>
           ) : champion ? (
-            <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-turq-400/40 bg-matte-900 text-center shadow-[0_24px_70px_-18px_rgba(46,196,182,0.4)]">
+            <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-turq-400/40 bg-matte-900 px-6 py-8 text-center shadow-[0_24px_70px_-18px_rgba(46,196,182,0.4)]">
               {champion.imageUrl && (
-                <img src={champion.imageUrl} alt="" className="h-56 w-full object-cover object-top sm:h-72" />
+                <div className="mx-auto mb-6 w-44 overflow-hidden rounded-2xl border border-white/10 shadow-lg sm:w-52">
+                  <img src={champion.imageUrl} alt="" className="aspect-[3/4] w-full object-cover" />
+                </div>
               )}
-              <div className="px-6 py-8">
+              <div>
                 <p className="flex items-center justify-center gap-2 font-mono text-[11px] tracking-[0.35em] text-turq-300 uppercase">
                   <Trophy className="h-4 w-4" aria-hidden /> Ganador del torneo
                 </p>
-                <h3 className="text-glow-turq mt-3 font-display text-4xl font-bold break-words text-pearl-100 sm:text-5xl">
+                <h3 className="text-glow-turq mt-3 font-display text-3xl font-bold break-words text-pearl-100 sm:text-4xl">
                   {champion.title}
                 </h3>
                 <div className="mt-7 flex flex-wrap justify-center gap-3">
