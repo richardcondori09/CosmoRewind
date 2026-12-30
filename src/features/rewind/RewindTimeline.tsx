@@ -138,7 +138,7 @@ export function RewindTimeline({ repository }: { repository: IMilestoneRepositor
                 <Sparkles className="h-4 w-4" aria-hidden />
               </span>
 
-              <div className="overflow-hidden rounded-3xl border border-turq-400/30 bg-matte-900/90 p-6 shadow-[0_24px_60px_-16px_rgba(46,196,182,0.22)] sm:p-8">
+              <div className="overflow-hidden rounded-3xl border border-turq-400/20 bg-matte-900/90 p-6 shadow-[0_12px_32px_-16px_rgba(46,196,182,0.14)] sm:p-8">
                 <p className="font-mono text-[11px] tracking-[0.3em] text-turq-300 uppercase">
                   Fin del rewind · 18 animes en directo
                 </p>
