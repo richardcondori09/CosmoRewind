@@ -16,6 +16,8 @@ export interface Milestone {
   videoUrl: string;
   /** Poster opcional; "" cuando la fuente no aporta ninguno. */
   posterUrl: string;
+  /** Comentario editorial lateral sobre el momento vivido en el canal. */
+  comment?: string;
 }
 
 /** Puerto: la timeline pide hitos sin saber de dónde salen. */

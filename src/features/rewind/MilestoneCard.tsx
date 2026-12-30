@@ -70,14 +70,15 @@ export function MilestoneCard({ milestone, isFocused, focusRef, isRewindActive =
         {String(milestone.index).padStart(2, '0')}
       </span>
 
-      <div
-        className={cn(
-          'overflow-hidden rounded-2xl border bg-matte-900 transition-all duration-500',
-          isFocused
-            ? 'border-turq-400/40 shadow-[0_24px_60px_-16px_rgba(46,196,182,0.30)]'
-            : 'border-white/[0.06]',
-        )}
-      >
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center lg:gap-8">
+        <div
+          className={cn(
+            'overflow-hidden rounded-2xl border bg-matte-900 transition-all duration-500',
+            isFocused
+              ? 'border-turq-400/40 shadow-[0_24px_60px_-16px_rgba(46,196,182,0.30)]'
+              : 'border-white/[0.06]',
+          )}
+        >
         <VideoStage
           milestone={milestone}
           isFocused={isFocused}
@@ -100,6 +101,25 @@ export function MilestoneCard({ milestone, isFocused, focusRef, isRewindActive =
             />
           )}
         </div>
+      </div>
+
+      {milestone.comment && (
+        <aside
+          className={cn(
+            'mt-4 rounded-2xl border px-5 py-4 transition-all duration-500 lg:mt-0',
+            isFocused
+              ? 'border-turq-400/30 bg-night-900/90 text-pearl-100 shadow-[0_12px_32px_-12px_rgba(46,196,182,0.25)]'
+              : 'border-white/[0.06] bg-night-900/40 text-pearl-300',
+          )}
+        >
+          <p className="font-mono text-[10px] tracking-[0.25em] text-turq-400 uppercase">
+            Nota del stream
+          </p>
+          <p className="mt-2 text-sm leading-relaxed italic">
+            “{milestone.comment}”
+          </p>
+        </aside>
+      )}
       </div>
     </article>
   );
