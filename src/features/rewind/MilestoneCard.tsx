@@ -116,7 +116,7 @@ export function MilestoneCard({ milestone, isFocused, focusRef, isRewindActive =
             className={cn(
               'font-display text-sm leading-snug font-medium tracking-tight italic transition-colors duration-500 sm:text-base',
               isFocused
-                ? 'bg-gradient-to-r from-pearl-100 via-turq-200 to-pearl-200 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(46,196,182,0.25)]'
+                ? 'text-pearl-100 drop-shadow-[0_2px_12px_rgba(46,196,182,0.25)]'
                 : 'text-pearl-400',
             )}
           >
