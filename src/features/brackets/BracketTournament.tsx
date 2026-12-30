@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { Dices, Swords, Trophy } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowLeft, Dices, PencilLine, Swords, Trophy } from 'lucide-react';
 import {
   bracketProgress,
   getChampion,
@@ -15,7 +15,7 @@ import { CategorySelector } from '@/components/anime/CategorySelector';
 import { MatchDuel } from './MatchDuel';
 import { WorldCupBracket } from './WorldCupBracket';
 import { ExportSummaryButton } from '@/features/export/ExportSummaryButton';
-import { PoolEditorButton } from '@/features/pool/PoolEditorModal';
+import { PoolManager } from '@/features/pool/PoolManager';
 
 /**
  * Torneos del canal, según categoría:
@@ -25,6 +25,7 @@ import { PoolEditorButton } from '@/features/pool/PoolEditorModal';
  * El estado vive en CompetitionProvider; aquí solo se orquesta la vista.
  */
 export function BracketTournament() {
+  const [editingPool, setEditingPool] = useState(false);
   const competition = useCompetition();
   const { tournamentCategory, setTournamentCategory, strategies } = competition;
   const isAnisong = tournamentCategory !== 'anime';
@@ -97,38 +98,53 @@ export function BracketTournament() {
         )}
 
         <div className="mx-auto mt-12 max-w-6xl" data-reveal>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="font-mono text-[11px] tracking-[0.25em] text-pearl-400 uppercase">
-              {isAnisong
-                ? `${activePlayed}/${activeTotal} duelos jugados`
-                : champion
-                  ? 'Torneo completado'
-                  : current && animeBracket
-                    ? `${roundLabel(animeBracket, current.roundIndex)} · Duelo ${current.matchIndex + 1} · ${played}/${total} jugados`
-                    : ''}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {!isAnisong && <PoolEditorButton />}
-              <Button variant="ghost" onClick={reshuffle}>
-                <Dices className="h-4 w-4" aria-hidden /> Re-sortear brackets
-              </Button>
-              <ExportSummaryButton variant={tournamentCategory} />
+          {editingPool && !isAnisong ? (
+            <div className="rounded-3xl border border-white/[0.09] bg-night-900/80 p-5 sm:p-8">
+              <div className="mb-6 flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <Button variant="ghost" onClick={() => setEditingPool(false)}>
+                  <ArrowLeft className="h-4 w-4" aria-hidden /> Volver al torneo
+                </Button>
+              </div>
+              <PoolManager poolKind="tournament" />
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="font-mono text-[11px] tracking-[0.25em] text-pearl-400 uppercase">
+                  {isAnisong
+                    ? `${activePlayed}/${activeTotal} duelos jugados`
+                    : champion
+                      ? 'Torneo completado'
+                      : current && animeBracket
+                        ? `${roundLabel(animeBracket, current.roundIndex)} · Duelo ${current.matchIndex + 1} · ${played}/${total} jugados`
+                        : ''}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {!isAnisong && (
+                    <Button variant="ghost" onClick={() => setEditingPool(true)}>
+                      <PencilLine className="h-4 w-4" aria-hidden /> Edición de pool
+                    </Button>
+                  )}
+                  <Button variant="ghost" onClick={reshuffle}>
+                    <Dices className="h-4 w-4" aria-hidden /> Re-sortear brackets
+                  </Button>
+                  <ExportSummaryButton variant={tournamentCategory} />
+                </div>
+              </div>
 
-          <div
-            className="mb-8 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={activeTotal}
-            aria-valuenow={activePlayed}
-            aria-label="Progreso del torneo"
-          >
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-space-500 via-turq-400 to-lav-300 transition-all duration-500"
-              style={{ width: `${activeTotal ? (activePlayed / activeTotal) * 100 : 0}%` }}
-            />
-          </div>
+              <div
+                className="mb-8 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={activeTotal}
+                aria-valuenow={activePlayed}
+                aria-label="Progreso del torneo"
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-space-500 via-turq-400 to-lav-300 transition-all duration-500"
+                  style={{ width: `${activeTotal ? (activePlayed / activeTotal) * 100 : 0}%` }}
+                />
+              </div>
 
           {kind ? (
             anisongBracket ? (
@@ -182,6 +198,8 @@ export function BracketTournament() {
               }
             />
           ) : null}
+            </>
+          )}
         </div>
       </div>
     </section>

@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState, type DragEvent } from 'react';
-import { MousePointerClick, Plus, RotateCcw } from 'lucide-react';
+import { ArrowLeft, MousePointerClick, PencilLine, Plus, RotateCcw } from 'lucide-react';
 import { MAX_TIERS, type TierId } from '@/domain/animes/competition';
 import { useCompetition } from '@/state/competition/CompetitionContext';
 import { cn } from '@/lib/cn';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { ExportSummaryButton } from '@/features/export/ExportSummaryButton';
-import { PoolEditorButton } from '@/features/pool/PoolEditorModal';
+import { PoolManager } from '@/features/pool/PoolManager';
 import { AnimeChip } from './AnimeChip';
 import { TierRow } from './TierRow';
 
@@ -29,6 +29,7 @@ export function TierList() {
   } = useCompetition();
 
   // Tierlist: SOLO animes, desde su pool independiente (categoría fija 'anime').
+  const [editingPool, setEditingPool] = useState(false);
   const assignments = getTierAssignments('anime');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<TierId | 'pool' | null>(null);
@@ -105,24 +106,37 @@ export function TierList() {
         />
 
         <div className="mx-auto mt-12 max-w-5xl" data-reveal>
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-            <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] text-pearl-400 uppercase" aria-live="polite">
-              <MousePointerClick className="h-4 w-4 shrink-0 text-turq-400" aria-hidden />
-              {selectedId
-                ? 'Ahora pulsa la fila destino'
-                : `Animes · ${pool.length} sin clasificar`}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <PoolEditorButton poolKind="tierlist" />
-              <Button variant="ghost" onClick={addTier} disabled={tiers.length >= MAX_TIERS}>
-                <Plus className="h-4 w-4" aria-hidden /> Añadir tier ({tiers.length}/{MAX_TIERS})
-              </Button>
-              <Button variant="ghost" onClick={reset}>
-                <RotateCcw className="h-4 w-4" aria-hidden /> Resetear tierlist
-              </Button>
-              <ExportSummaryButton variant="tierlist" />
+          {editingPool ? (
+            <div className="rounded-3xl border border-white/[0.09] bg-night-900/80 p-5 sm:p-8">
+              <div className="mb-6 flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <Button variant="ghost" onClick={() => setEditingPool(false)}>
+                  <ArrowLeft className="h-4 w-4" aria-hidden /> Volver a la tierlist
+                </Button>
+              </div>
+              <PoolManager poolKind="tierlist" />
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+                <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] text-pearl-400 uppercase" aria-live="polite">
+                  <MousePointerClick className="h-4 w-4 shrink-0 text-turq-400" aria-hidden />
+                  {selectedId
+                    ? 'Ahora pulsa la fila destino'
+                    : `Animes · ${pool.length} sin clasificar`}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Button variant="ghost" onClick={() => setEditingPool(true)}>
+                    <PencilLine className="h-4 w-4" aria-hidden /> Edición de pool
+                  </Button>
+                  <Button variant="ghost" onClick={addTier} disabled={tiers.length >= MAX_TIERS}>
+                    <Plus className="h-4 w-4" aria-hidden /> Añadir tier ({tiers.length}/{MAX_TIERS})
+                  </Button>
+                  <Button variant="ghost" onClick={reset}>
+                    <RotateCcw className="h-4 w-4" aria-hidden /> Resetear tierlist
+                  </Button>
+                  <ExportSummaryButton variant="tierlist" />
+                </div>
+              </div>
 
           <div className="flex flex-col gap-3">
             {tiers.map((tier) => (
@@ -183,6 +197,8 @@ export function TierList() {
               )}
             </div>
           </div>
+            </>
+          )}
         </div>
       </div>
     </section>
