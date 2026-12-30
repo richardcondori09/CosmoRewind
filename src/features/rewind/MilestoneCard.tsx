@@ -75,7 +75,7 @@ export function MilestoneCard({ milestone, isFocused, focusRef, isRewindActive =
           className={cn(
             'overflow-hidden rounded-2xl border bg-matte-900 transition-all duration-500',
             isFocused
-              ? 'border-turq-400/40 shadow-[0_24px_60px_-16px_rgba(46,196,182,0.30)]'
+              ? 'border-turq-400/20 shadow-[0_12px_32px_-16px_rgba(46,196,182,0.14)]'
               : 'border-white/[0.06]',
           )}
         >

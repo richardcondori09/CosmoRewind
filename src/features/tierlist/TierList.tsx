@@ -91,9 +91,9 @@ export function TierList() {
     const onDragOverWindow = (e: globalThis.DragEvent): void => {
       const edge = 96;
       if (e.clientY < edge) {
-        window.scrollBy({ top: -18, behavior: 'auto' });
+        window.scrollBy({ top: -6, behavior: 'auto' });
       } else if (e.clientY > window.innerHeight - edge) {
-        window.scrollBy({ top: 18, behavior: 'auto' });
+        window.scrollBy({ top: 6, behavior: 'auto' });
       }
     };
     const stopDrag = (): void => setIsDragging(false);
