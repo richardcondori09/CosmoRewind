@@ -70,7 +70,7 @@ export function MilestoneCard({ milestone, isFocused, focusRef, isRewindActive =
         {String(milestone.index).padStart(2, '0')}
       </span>
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center lg:gap-8">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:gap-10">
         <div
           className={cn(
             'overflow-hidden rounded-2xl border bg-matte-900 transition-all duration-500',
@@ -114,7 +114,7 @@ export function MilestoneCard({ milestone, isFocused, focusRef, isRewindActive =
         >
           <p
             className={cn(
-              'line-clamp-2 font-display text-base leading-snug font-medium tracking-tight italic transition-colors duration-500 sm:text-lg',
+              'font-display text-sm leading-snug font-medium tracking-tight italic transition-colors duration-500 sm:text-base',
               isFocused
                 ? 'bg-gradient-to-r from-pearl-100 via-turq-200 to-pearl-200 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(46,196,182,0.25)]'
                 : 'text-pearl-400',

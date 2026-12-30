@@ -104,7 +104,7 @@ export function RewindTimeline({ repository }: { repository: IMilestoneRepositor
           lead="Pulsa «Empezar Rewind» y los 7 clips suenan en orden, uno tras otro, avanzando solos hasta el último: al terminar, la cinta se corta. Sin Rewind, cada clip suena al llegar al centro y se detiene al salir."
         />
 
-        <div data-milestone-list className="relative mx-auto mt-16 max-w-4xl">
+        <div data-milestone-list className="relative mx-auto mt-16 max-w-6xl">
           {/* Riel base + progreso (centrado en los nodos: left 17px + 18px de radio) */}
           <div aria-hidden className="absolute top-0 bottom-0 left-[17px] w-px bg-white/[0.08]" />
           <div
