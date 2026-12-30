@@ -1,0 +1,190 @@
+import { useCallback, useMemo, useState, type DragEvent } from 'react';
+import { MousePointerClick, Plus, RotateCcw } from 'lucide-react';
+import { MAX_TIERS, type TierId } from '@/domain/animes/competition';
+import { useCompetition } from '@/state/competition/CompetitionContext';
+import { cn } from '@/lib/cn';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Button } from '@/components/ui/Button';
+import { ExportSummaryButton } from '@/features/export/ExportSummaryButton';
+import { PoolEditorButton } from '@/features/pool/PoolEditorModal';
+import { AnimeChip } from './AnimeChip';
+import { TierRow } from './TierRow';
+
+/**
+ * Tierlist interactiva sobre el catálogo estático. El acomodo vive en
+ * CompetitionProvider (por categoría, compartido con el resumen exportable);
+ * aquí solo queda la interacción local: selección y drag-and-drop.
+ * Mover = arrastrar o clic rápido (chip → fila destino / bandeja).
+ */
+export function TierList() {
+  const {
+    tierItems: items,
+    getTierAssignments,
+    assignTier,
+    resetTierlist: resetTierlistFor,
+    tiers,
+    renameTier,
+    addTier,
+    removeTier,
+  } = useCompetition();
+
+  // Tierlist: SOLO animes, desde su pool independiente (categoría fija 'anime').
+  const assignments = getTierAssignments('anime');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<TierId | 'pool' | null>(null);
+
+  const byTier = useMemo(() => {
+    const map = new Map<TierId | 'pool', typeof items[number][]>();
+    map.set('pool', []);
+    tiers.forEach((t) => map.set(t.id, []));
+    for (const item of items) {
+      const tier = assignments[item.id];
+      map.get(tier ?? 'pool')?.push(item);
+    }
+    return map;
+  }, [items, assignments, tiers]);
+
+  const assign = useCallback(
+    (itemId: string, tierId: TierId | null) => {
+      assignTier('anime', itemId, tierId);
+      setSelectedId(null);
+    },
+    [assignTier],
+  );
+
+  const toggleSelect = useCallback((itemId: string) => {
+    setSelectedId((prev) => (prev === itemId ? null : itemId));
+  }, []);
+
+  const handleDragStart = useCallback((e: DragEvent, itemId: string) => {
+    e.dataTransfer.setData('text/plain', itemId);
+    e.dataTransfer.effectAllowed = 'move';
+    setSelectedId(itemId);
+  }, []);
+
+  const handleDragOver = useCallback((e: DragEvent, target: TierId | 'pool') => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    setDropTarget(target);
+  }, []);
+
+  const handleDrop = useCallback(
+    (e: DragEvent, target: TierId | 'pool') => {
+      e.preventDefault();
+      setDropTarget(null);
+      const itemId = e.dataTransfer.getData('text/plain') || selectedId;
+      if (itemId) assign(itemId, target === 'pool' ? null : target);
+    },
+    [assign, selectedId],
+  );
+
+  const reset = (): void => {
+    resetTierlistFor('anime');
+    setSelectedId(null);
+  };
+
+  const renderChip = (item: (typeof items)[number]) => (
+    <AnimeChip
+      key={item.id}
+      item={item}
+      selected={selectedId === item.id}
+      onSelect={toggleSelect}
+      onDragStart={handleDragStart}
+    />
+  );
+
+  const pool = byTier.get('pool') ?? [];
+
+  return (
+    <section id="tierlist" className="relative border-t border-white/[0.05] bg-night-900/40 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          eyebrow="Tu ranking"
+          title="Ordena la cinta a tu manera"
+          lead="Arrastra cada portada a su fila, o haz clic en una tarjeta y luego en el destino. Renombra las filas con el lápiz y añade hasta 8 tiers a tu gusto. Solo animes, desde su propio pool."
+        />
+
+        <div className="mx-auto mt-12 max-w-5xl" data-reveal>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] text-pearl-400 uppercase" aria-live="polite">
+              <MousePointerClick className="h-4 w-4 shrink-0 text-turq-400" aria-hidden />
+              {selectedId
+                ? 'Ahora pulsa la fila destino'
+                : `Animes · ${pool.length} sin clasificar`}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <PoolEditorButton poolKind="tierlist" />
+              <Button variant="ghost" onClick={addTier} disabled={tiers.length >= MAX_TIERS}>
+                <Plus className="h-4 w-4" aria-hidden /> Añadir tier ({tiers.length}/{MAX_TIERS})
+              </Button>
+              <Button variant="ghost" onClick={reset}>
+                <RotateCcw className="h-4 w-4" aria-hidden /> Resetear tierlist
+              </Button>
+              <ExportSummaryButton variant="tierlist" />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {tiers.map((tier) => (
+              <TierRow
+                key={tier.id}
+                tier={tier}
+                count={byTier.get(tier.id)?.length ?? 0}
+                isDropTarget={dropTarget === tier.id}
+                hasSelection={selectedId !== null}
+                canRemove={tiers.length > 1}
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
+                onRename={renameTier}
+                onRemove={removeTier}
+                onAssignSelected={(tierId) => {
+                  if (selectedId) assign(selectedId, tierId);
+                }}
+              >
+                {(byTier.get(tier.id) ?? []).map(renderChip)}
+              </TierRow>
+            ))}
+          </div>
+
+          {/* Bandeja inicial: también es destino de drop y de clic rápido */}
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label={`Sin clasificar, ${pool.length} elementos${selectedId ? '. Pulsa para devolver la selección aquí' : ''}`}
+            onDragOver={(e) => handleDragOver(e, 'pool')}
+            onDragLeave={() => setDropTarget(null)}
+            onDrop={(e) => handleDrop(e, 'pool')}
+            onClick={() => {
+              if (selectedId) assign(selectedId, null);
+            }}
+            onKeyDown={(e) => {
+              if ((e.key === 'Enter' || e.key === ' ') && selectedId) {
+                e.preventDefault();
+                assign(selectedId, null);
+              }
+            }}
+            className={cn(
+              'mt-5 rounded-2xl border border-dashed border-white/[0.12] bg-matte-950/60 p-4 transition-all duration-200',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turq-400/70',
+              dropTarget === 'pool' && 'ring-2 ring-turq-400/70 ring-inset',
+              selectedId && 'cursor-pointer hover:border-turq-400/40',
+            )}
+          >
+            <p className="mb-3 font-mono text-[11px] tracking-[0.25em] text-pearl-400 uppercase">
+              Sin clasificar · {pool.length}
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {pool.length === 0 ? (
+                <span className="font-mono text-[11px] tracking-[0.18em] text-pearl-400/50 uppercase">
+                  Todo clasificado ▸ GG
+                </span>
+              ) : (
+                pool.map(renderChip)
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

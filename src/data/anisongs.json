@@ -1,0 +1,758 @@
+[
+  {
+    "id": "125206-opening-1",
+    "animeId": 125206,
+    "animeTitle": "TSUKIMICHI -Moonlit Fantasy-",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Gamble by syudou",
+    "youtubeUrl": "https://www.youtube.com/watch?v=i80OoZ73p5g"
+  },
+  {
+    "id": "125206-opening-2",
+    "animeId": 125206,
+    "animeTitle": "TSUKIMICHI -Moonlit Fantasy-",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Utopia by Keina Suda",
+    "youtubeUrl": "https://www.youtube.com/watch?v=AsIdplxLieo"
+  },
+  {
+    "id": "21355-opening-1",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "opening",
+    "label": "OP 1 S1",
+    "songTitle": "Redo",
+    "youtubeUrl": "https://www.youtube.com/watch?v=0Vwwr3VGsYg"
+  },
+  {
+    "id": "21355-opening-2",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "opening",
+    "label": "OP 1 S2",
+    "songTitle": "Realize",
+    "youtubeUrl": "https://www.youtube.com/watch?v=w-RUTZBbGwM"
+  },
+  {
+    "id": "21355-opening-4",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "opening",
+    "label": "OP 1 S4",
+    "songTitle": "Recollect",
+    "youtubeUrl": "https://www.youtube.com/watch?v=VDGG9zi53rQ"
+  },
+  {
+    "id": "21234-opening-1",
+    "animeId": 21234,
+    "animeTitle": "ERASED",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Re:Re by AKFG",
+    "youtubeUrl": "https://www.youtube.com/watch?v=fodAJ-1dN3I"
+  },
+  {
+    "id": "108465-opening-2",
+    "animeId": 108465,
+    "animeTitle": "Mushoku Tensei: Jobless Reincarnation",
+    "kind": "opening",
+    "label": "OP 1 S2",
+    "songTitle": "Spiral by LONGMAN",
+    "youtubeUrl": "https://www.youtube.com/watch?v=_NIp8wvNXmM"
+  },
+  {
+    "id": "150672-opening-1",
+    "animeId": 150672,
+    "animeTitle": "OSHI NO KO",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Idol by YOASOBI",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PgBvV9ofjmA"
+  },
+  {
+    "id": "150672-opening-3",
+    "animeId": 150672,
+    "animeTitle": "OSHI NO KO",
+    "kind": "opening",
+    "label": "OP 3",
+    "songTitle": "Test Me by CHANMINA",
+    "youtubeUrl": "https://www.youtube.com/watch?v=QgIQbeRzkkc"
+  },
+  {
+    "id": "151807-opening-1",
+    "animeId": 151807,
+    "animeTitle": "Solo Leveling",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "LEveL",
+    "youtubeUrl": "https://www.youtube.com/watch?v=0HwnlgjICx4"
+  },
+  {
+    "id": "151807-opening-2",
+    "animeId": 151807,
+    "animeTitle": "Solo Leveling",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "ReawakeR by LiSA ft. Stray Kids",
+    "youtubeUrl": "https://www.youtube.com/watch?v=C0zMWogztQs"
+  },
+  {
+    "id": "124080-opening-1",
+    "animeId": 124080,
+    "animeTitle": "Horimiya",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Iro Kousui by Yoh Kamiyama",
+    "youtubeUrl": "https://www.youtube.com/watch?v=-yox3tK8w2U"
+  },
+  {
+    "id": "124080-opening-2",
+    "animeId": 124080,
+    "animeTitle": "Horimiya",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Shiawase by Omoinotake",
+    "youtubeUrl": "https://www.youtube.com/watch?v=-gP-GOCIu14"
+  },
+  {
+    "id": "98659-opening-1",
+    "animeId": 98659,
+    "animeTitle": "Classroom of the Elite",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Caste Room by ZAQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=hsfBOwAIhOw"
+  },
+  {
+    "id": "98659-opening-2",
+    "animeId": 98659,
+    "animeTitle": "Classroom of the Elite",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Dance in the Game by ZAQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=9deedzO71hk"
+  },
+  {
+    "id": "98659-opening-4",
+    "animeId": 98659,
+    "animeTitle": "Classroom of the Elite",
+    "kind": "opening",
+    "label": "OP 4",
+    "songTitle": "Monster by Eir Aoi",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Bc0OpYrMbUI"
+  },
+  {
+    "id": "130298-opening-2",
+    "animeId": 130298,
+    "animeTitle": "The Eminence in Shadow",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Grayscale Dominator by OxT",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PTQVPjZPbSo"
+  },
+  {
+    "id": "162694-opening-1",
+    "animeId": 162694,
+    "animeTitle": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Dai Dai Dai Dai Daisuki na Kimi e",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ZmA3O50cMTY"
+  },
+  {
+    "id": "162694-opening-3",
+    "animeId": 162694,
+    "animeTitle": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
+    "kind": "opening",
+    "label": "OP 3",
+    "songTitle": "Daisuki Zutto Eien ni",
+    "youtubeUrl": "https://www.youtube.com/watch?v=o8WGXDnonpg"
+  },
+  {
+    "id": "103572-opening-2",
+    "animeId": 103572,
+    "animeTitle": "The Quintessential Quintuplets",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Gotobun no Katachi",
+    "youtubeUrl": "https://www.youtube.com/watch?v=2oQSUoGhEBg"
+  },
+  {
+    "id": "20613-opening-1",
+    "animeId": 20613,
+    "animeTitle": "Akame ga Kill!",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Skyreach by Sora Amamiya",
+    "youtubeUrl": "https://www.youtube.com/watch?v=wVFWBoKP-lQ"
+  },
+  {
+    "id": "20613-opening-2",
+    "animeId": 20613,
+    "animeTitle": "Akame ga Kill!",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Liar Mask by Rika Mayama",
+    "youtubeUrl": "https://www.youtube.com/watch?v=mAzFWd5WqOg"
+  },
+  {
+    "id": "137822-opening-1",
+    "animeId": 137822,
+    "animeTitle": "BLUE LOCK",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Chaos ga Kiwamaru by UNISON SQUARE GARDEN",
+    "youtubeUrl": "https://www.youtube.com/watch?v=5Iv3Fi8eb7w"
+  },
+  {
+    "id": "137822-opening-2",
+    "animeId": 137822,
+    "animeTitle": "BLUE LOCK",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Judgement by ASH DA HERO",
+    "youtubeUrl": "https://www.youtube.com/watch?v=hPmuITfvbYM"
+  },
+  {
+    "id": "161645-opening-1",
+    "animeId": 161645,
+    "animeTitle": "The Apothecary Diaries",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Hana ni Natte",
+    "youtubeUrl": "https://www.youtube.com/watch?v=z9JZB08qy44"
+  },
+  {
+    "id": "161645-opening-2",
+    "animeId": 161645,
+    "animeTitle": "The Apothecary Diaries",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Ambivalent by Uru",
+    "youtubeUrl": "https://www.youtube.com/watch?v=29pmd1QiK-4"
+  },
+  {
+    "id": "161645-opening-3",
+    "animeId": 161645,
+    "animeTitle": "The Apothecary Diaries",
+    "kind": "opening",
+    "label": "OP 3",
+    "songTitle": "Hyakka Ryouran by Lilas Ikuta",
+    "youtubeUrl": "https://www.youtube.com/watch?v=sYC5BfJy2nw"
+  },
+  {
+    "id": "97940-opening-1",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Haruka Mirai by Kankaku Piero",
+    "youtubeUrl": "https://www.youtube.com/watch?v=_6KZI74zKfE"
+  },
+  {
+    "id": "97940-opening-3",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "opening",
+    "label": "OP 3",
+    "songTitle": "Black Rover by Vickeblanka",
+    "youtubeUrl": "https://www.youtube.com/watch?v=dUiDZJMPh-s"
+  },
+  {
+    "id": "97940-opening-5",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "opening",
+    "label": "OP 5",
+    "songTitle": "Gamushara",
+    "youtubeUrl": "https://www.youtube.com/watch?v=t5hsrDnWmhY"
+  },
+  {
+    "id": "97940-opening-10",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "opening",
+    "label": "OP 10",
+    "songTitle": "Black Catcher",
+    "youtubeUrl": "https://www.youtube.com/watch?v=XMeQeIG_rQg"
+  },
+  {
+    "id": "97940-opening-12",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "opening",
+    "label": "OP 12",
+    "songTitle": "Everlasting Shine",
+    "youtubeUrl": "https://www.youtube.com/watch?v=uFDkYBKUc3Y"
+  },
+  {
+    "id": "108465-opening-3",
+    "animeId": 108465,
+    "animeTitle": "Mushoku Tensei: Jobless Reincarnation",
+    "kind": "opening",
+    "label": "OP 2 S2",
+    "songTitle": "On the Frontline",
+    "youtubeUrl": "https://www.youtube.com/watch?v=kQ5Zfgpirwc"
+  },
+  {
+    "id": "150672-opening-2",
+    "animeId": 150672,
+    "animeTitle": "OSHI NO KO",
+    "kind": "opening",
+    "label": "OP 2",
+    "songTitle": "Fatal by Tatsuya Kitani",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PAcf55v6zqQ"
+  },
+  {
+    "id": "162804-opening-1",
+    "animeId": 162804,
+    "animeTitle": "Alya Sometimes Hides Her Feelings in Russian",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Ichiban Kagayaku Hoshi",
+    "youtubeUrl": "https://www.youtube.com/watch?v=WMdXTiLrT2g"
+  },
+  {
+    "id": "137822-opening-3",
+    "animeId": 137822,
+    "animeTitle": "BLUE LOCK",
+    "kind": "opening",
+    "label": "OP 2 S2",
+    "songTitle": "Boujaku no Charisma by UNISON SQUARE GARDEN",
+    "youtubeUrl": "https://www.youtube.com/watch?v=qU1XxZ37j7g"
+  },
+  {
+    "id": "97940-opening-6",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "opening",
+    "label": "OP 6",
+    "songTitle": "Rakugaki Page by Kankaku Piero",
+    "youtubeUrl": "https://www.youtube.com/watch?v=6edby9ExKOE"
+  },
+  {
+    "id": "97940-opening-7",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "opening",
+    "label": "OP 7",
+    "songTitle": "JUSTadICE by Seiko Oomori",
+    "youtubeUrl": "https://www.youtube.com/watch?v=fFd1VkGc-SI"
+  },
+  {
+    "id": "269-opening-19",
+    "animeId": 269,
+    "animeTitle": "Bleach",
+    "kind": "opening",
+    "label": "OP 19",
+    "songTitle": "iburu by jo0ji",
+    "youtubeUrl": "https://www.youtube.com/watch?v=9idm6v9jNbg"
+  },
+  {
+    "id": "181444-opening-1",
+    "animeId": 181444,
+    "animeTitle": "The Fragrant Flower Blooms With Dignity",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Manazashi wa Hikari by Tatsuya Kitani",
+    "youtubeUrl": "https://www.youtube.com/watch?v=KRLTEifai74"
+  },
+  {
+    "id": "113813-opening-1",
+    "animeId": 113813,
+    "animeTitle": "Rent-a-Girlfriend",
+    "kind": "opening",
+    "label": "OP 1",
+    "songTitle": "Centimeter by The Peggies",
+    "youtubeUrl": "https://www.youtube.com/watch?v=DzQ7s2KkbCk"
+  },
+  {
+    "id": "98659-opening-3",
+    "animeId": 98659,
+    "animeTitle": "Classroom of the Elite",
+    "kind": "opening",
+    "label": "OP 3",
+    "songTitle": "Minor Piece by ZAQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=RkkGHJUpJCw"
+  },
+  {
+    "id": "125206-ending-1",
+    "animeId": 125206,
+    "animeTitle": "TSUKIMICHI -Moonlit Fantasy-",
+    "kind": "ending",
+    "label": "ED 1 S1",
+    "songTitle": "Aa Jinsei ni Namida Ari by Ayane Sakura & Akari Kito",
+    "youtubeUrl": "https://www.youtube.com/watch?v=uzcC-jyEG24"
+  },
+  {
+    "id": "125206-ending-2",
+    "animeId": 125206,
+    "animeTitle": "TSUKIMICHI -Moonlit Fantasy-",
+    "kind": "ending",
+    "label": "ED 2 S1",
+    "songTitle": "Beautiful Dreamer by Ezoshika Gourmet Club",
+    "youtubeUrl": "https://www.youtube.com/watch?v=UbFJuzkkqYE"
+  },
+  {
+    "id": "125206-ending-3",
+    "animeId": 125206,
+    "animeTitle": "TSUKIMICHI -Moonlit Fantasy-",
+    "kind": "ending",
+    "label": "ED 1 S2",
+    "songTitle": "My Factor by Kent Ito",
+    "youtubeUrl": "https://www.youtube.com/watch?v=zEEtMp-pKKo"
+  },
+  {
+    "id": "125206-ending-4",
+    "animeId": 125206,
+    "animeTitle": "TSUKIMICHI -Moonlit Fantasy-",
+    "kind": "ending",
+    "label": "ED 2 S2",
+    "songTitle": "Joushiki Hazure Human by Kaori Maeda",
+    "youtubeUrl": "https://www.youtube.com/watch?v=qOM7D-v-TBA"
+  },
+  {
+    "id": "21355-ending-1",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "STYX HELIX by MYTH & ROID",
+    "youtubeUrl": "https://www.youtube.com/watch?v=JhCPPQ5PBdk"
+  },
+  {
+    "id": "21355-ending-2",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "Stay Alive by Emilia (CV: Rie Takahashi)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=b5Nud2MMRo4"
+  },
+  {
+    "id": "21355-ending-3",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "ending",
+    "label": "ED 3",
+    "songTitle": "Memento by nonoc",
+    "youtubeUrl": "https://www.youtube.com/watch?v=lQaufCqi5v4"
+  },
+  {
+    "id": "21355-ending-4",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "ending",
+    "label": "ED 4",
+    "songTitle": "Believe in you by nonoc",
+    "youtubeUrl": "https://www.youtube.com/watch?v=o_MT4YLhZxM"
+  },
+  {
+    "id": "21355-ending-6",
+    "animeId": 21355,
+    "animeTitle": "Re:ZERO -Starting Life in Another World-",
+    "kind": "ending",
+    "label": "ED 6",
+    "songTitle": "Ender Ember by MYTH & ROID feat. TK",
+    "youtubeUrl": "https://www.youtube.com/watch?v=iKLqlb_oX60"
+  },
+  {
+    "id": "21234-ending-1",
+    "animeId": 21234,
+    "animeTitle": "ERASED",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Sore wa Chiisana Hikari no Youna by Sayuri",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Od9NQbyNpwE"
+  },
+  {
+    "id": "108465-ending-1",
+    "animeId": 108465,
+    "animeTitle": "Mushoku Tensei: Jobless Reincarnation",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Only by Yuiko Ohara",
+    "youtubeUrl": "https://www.youtube.com/watch?v=mcaPCJeDXz4"
+  },
+  {
+    "id": "108465-ending-2",
+    "animeId": 108465,
+    "animeTitle": "Mushoku Tensei: Jobless Reincarnation",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "Kaze to Iku Michi by Yuiko Ohara",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PINgF6rCuME"
+  },
+  {
+    "id": "108465-ending-3",
+    "animeId": 108465,
+    "animeTitle": "Mushoku Tensei: Jobless Reincarnation",
+    "kind": "ending",
+    "label": "ED 3",
+    "songTitle": "Musubime by Yuiko Ohara",
+    "youtubeUrl": "https://www.youtube.com/watch?v=zr19Xf-tH9o"
+  },
+  {
+    "id": "108465-ending-5",
+    "animeId": 108465,
+    "animeTitle": "Mushoku Tensei: Jobless Reincarnation",
+    "kind": "ending",
+    "label": "ED 5",
+    "songTitle": "Inori, Owareba by Mika Nakashima",
+    "youtubeUrl": "https://www.youtube.com/watch?v=UKcJqQqiXq0"
+  },
+  {
+    "id": "150672-ending-1",
+    "animeId": 150672,
+    "animeTitle": "OSHI NO KO",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Mephisto by Queen Bee",
+    "youtubeUrl": "https://www.youtube.com/watch?v=0saw1cGIl1A"
+  },
+  {
+    "id": "150672-ending-2",
+    "animeId": 150672,
+    "animeTitle": "OSHI NO KO",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "Burning by Hitsujibungaku",
+    "youtubeUrl": "https://www.youtube.com/watch?v=JuS4iuhG-vc"
+  },
+  {
+    "id": "150672-ending-3",
+    "animeId": 150672,
+    "animeTitle": "OSHI NO KO",
+    "kind": "ending",
+    "label": "ED 3",
+    "songTitle": "Serenade by natori",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ZWvFR00t-NE"
+  },
+  {
+    "id": "151807-ending-1",
+    "animeId": 151807,
+    "animeTitle": "Solo Leveling",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Request by krage",
+    "youtubeUrl": "https://www.youtube.com/watch?v=HCqVYCNZIrQ"
+  },
+  {
+    "id": "151807-ending-2",
+    "animeId": 151807,
+    "animeTitle": "Solo Leveling",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "UN-APEX by TK from Ling tosite sigure",
+    "youtubeUrl": "https://www.youtube.com/watch?v=TxqbWB0BJkk"
+  },
+  {
+    "id": "124080-ending-1",
+    "animeId": 124080,
+    "animeTitle": "Horimiya",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Yakusoku by Friends",
+    "youtubeUrl": "https://www.youtube.com/watch?v=UfKxH3bP2xg"
+  },
+  {
+    "id": "124080-ending-2",
+    "animeId": 124080,
+    "animeTitle": "Horimiya",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "URL by Ami Sakaguchi",
+    "youtubeUrl": "https://www.youtube.com/watch?v=DeKomYZFdVw"
+  },
+  {
+    "id": "98659-ending-1",
+    "animeId": 98659,
+    "animeTitle": "Classroom of the Elite",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Beautiful Soldier by Minami",
+    "youtubeUrl": "https://www.youtube.com/watch?v=6glgQX6xKgw"
+  },
+  {
+    "id": "98659-ending-2",
+    "animeId": 98659,
+    "animeTitle": "Classroom of the Elite",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "Hito Jibai by Mai Fuchigami",
+    "youtubeUrl": "https://www.youtube.com/watch?v=TaooKltQYdQ"
+  },
+  {
+    "id": "98659-ending-4",
+    "animeId": 98659,
+    "animeTitle": "Classroom of the Elite",
+    "kind": "ending",
+    "label": "ED 4",
+    "songTitle": "Liar Veil by ZAQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=FPzwGTYYPW8"
+  },
+  {
+    "id": "130298-ending-1",
+    "animeId": 130298,
+    "animeTitle": "The Eminence in Shadow",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Darling in the Night by The Seven Shadows",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ZjKCxopve_A"
+  },
+  {
+    "id": "130298-ending-2",
+    "animeId": 130298,
+    "animeTitle": "The Eminence in Shadow",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "Polaris in the Night by The Seven Shadows",
+    "youtubeUrl": "https://www.youtube.com/watch?v=KJm6UYLxp_Y"
+  },
+  {
+    "id": "162694-ending-2",
+    "animeId": 162694,
+    "animeTitle": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "Unmei?",
+    "youtubeUrl": "https://www.youtube.com/watch?v=szBT0QhzQkU"
+  },
+  {
+    "id": "162694-ending-3",
+    "animeId": 162694,
+    "animeTitle": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
+    "kind": "ending",
+    "label": "ED 3",
+    "songTitle": "Kitare Koi Itare Ai",
+    "youtubeUrl": "https://www.youtube.com/watch?v=0iwAhLYbaCs"
+  },
+  {
+    "id": "103572-ending-1",
+    "animeId": 103572,
+    "animeTitle": "The Quintessential Quintuplets",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Sign by Aya Uchida",
+    "youtubeUrl": "https://www.youtube.com/watch?v=3_2J9wkieEE"
+  },
+  {
+    "id": "103572-ending-3",
+    "animeId": 103572,
+    "animeTitle": "The Quintessential Quintuplets",
+    "kind": "ending",
+    "label": "ED 3",
+    "songTitle": "Arigatou no Hana",
+    "youtubeUrl": "https://www.youtube.com/watch?v=rRHtCp5-ENo"
+  },
+  {
+    "id": "20613-ending-1",
+    "animeId": 20613,
+    "animeTitle": "Akame ga Kill!",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Konna Sekai, Shiritakunakatta. by Miku Sawai",
+    "youtubeUrl": "https://www.youtube.com/watch?v=iDhY5BM7BlQ"
+  },
+  {
+    "id": "20613-ending-2",
+    "animeId": 20613,
+    "animeTitle": "Akame ga Kill!",
+    "kind": "ending",
+    "label": "ED 2",
+    "songTitle": "Tsukiakari by Sora Amamiya",
+    "youtubeUrl": "https://www.youtube.com/watch?v=mGclLUQiqH8"
+  },
+  {
+    "id": "137822-ending-1",
+    "animeId": 137822,
+    "animeTitle": "BLUE LOCK",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "WINNER by Shugo Nakamura",
+    "youtubeUrl": "https://www.youtube.com/watch?v=qE0Pjn7AkAY"
+  },
+  {
+    "id": "137822-ending-3",
+    "animeId": 137822,
+    "animeTitle": "BLUE LOCK",
+    "kind": "ending",
+    "label": "ED 3",
+    "songTitle": "One by Snow Man",
+    "youtubeUrl": "https://www.youtube.com/watch?v=czus8cVT0ZQ"
+  },
+  {
+    "id": "181444-ending-1",
+    "animeId": 181444,
+    "animeTitle": "The Fragrant Flower Blooms With Dignity",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Hare no Hi ni by Reira Ushio",
+    "youtubeUrl": "https://www.youtube.com/watch?v=6dJBWj3aYOI"
+  },
+  {
+    "id": "113813-ending-1",
+    "animeId": 113813,
+    "animeTitle": "Rent-a-Girlfriend",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Kokuhaku Bungee Jump by halca",
+    "youtubeUrl": "https://www.youtube.com/watch?v=lYUdHGhxCw4"
+  },
+  {
+    "id": "269-ending-1",
+    "animeId": 269,
+    "animeTitle": "Bleach",
+    "kind": "ending",
+    "label": "ED",
+    "songTitle": "Rasen by 9Lana",
+    "youtubeUrl": "https://www.youtube.com/watch?v=E2c3V6nxjCw"
+  },
+  {
+    "id": "161645-ending-1",
+    "animeId": 161645,
+    "animeTitle": "The Apothecary Diaries",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Aikotoba by Aina the End",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PojnddmnjNs"
+  },
+  {
+    "id": "161645-ending-4",
+    "animeId": 161645,
+    "animeTitle": "The Apothecary Diaries",
+    "kind": "ending",
+    "label": "ED 4",
+    "songTitle": "Hitorigoto by Omoinotake",
+    "youtubeUrl": "https://www.youtube.com/watch?v=2ujbjT7k6ak"
+  },
+  {
+    "id": "97940-ending-1",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "ending",
+    "label": "ED 1",
+    "songTitle": "Aoi Honoo by Itowokashi",
+    "youtubeUrl": "https://www.youtube.com/watch?v=1Covbkescmg"
+  },
+  {
+    "id": "97940-ending-5",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "ending",
+    "label": "ED 5",
+    "songTitle": "Tenjou Tenge by Miyuna",
+    "youtubeUrl": "https://www.youtube.com/watch?v=VnpsJHvLdIY"
+  },
+  {
+    "id": "97940-ending-12",
+    "animeId": 97940,
+    "animeTitle": "Black Clover",
+    "kind": "ending",
+    "label": "ED 12",
+    "songTitle": "A Walk by Gakuto Kajiwara",
+    "youtubeUrl": "https://www.youtube.com/watch?v=NFzwbDplw14"
+  }
+]

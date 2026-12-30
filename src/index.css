@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* ── Design tokens (Índigo Noche · Negro Mate · Púrpura espacial / Turquesa · Lavanda · Blanco roto) ── */
+@theme {
+  --color-night-950: #070714;
+  --color-night-900: #0b0b1e; /* índigo noche */
+  --color-night-800: #12122a;
+  --color-matte-950: #0a0a0f; /* negro mate */
+  --color-matte-900: #101016;
+  --color-space-500: #7c3aed; /* púrpura espacial */
+  --color-space-400: #8b5cf6;
+  --color-turq-400: #2ec4b6; /* turquesa / verde azulado */
+  --color-turq-300: #5eead4;
+  --color-lav-300: #c4b5fd; /* lavanda / violeta claro */
+  --color-lav-200: #ddd6fe;
+  --color-pearl-100: #f2f0e9; /* blanco roto / gris perla */
+  --color-pearl-400: #a8a9b8;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-night-950);
+  scroll-behavior: auto; /* Lenis gestiona el scroll suave */
+}
+
+/* Destinos de scroll: nunca bajo el header fijo (64px + margen) */
+section[id],
+article[id] {
+  scroll-margin-top: 84px;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  @apply bg-night-950 text-pearl-100 font-sans antialiased overflow-x-hidden;
+}
+::selection { background: var(--color-space-500); color: var(--color-pearl-100); }
+
+/* ── VHS/CRT: SOLO en transiciones (overlay fugaz), nunca permanente ── */
+.vhs-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    transparent 4px
+  );
+}
+.vhs-flicker {
+  background: linear-gradient(
+    to bottom,
+    rgba(124, 58, 237, 0.10),
+    rgba(46, 196, 182, 0.06),
+    transparent 60%
+  );
+}
+
+.text-glow-turq { text-shadow: 0 0 18px rgba(46, 196, 182, 0.45); }
+.text-glow-lav { text-shadow: 0 0 22px rgba(139, 92, 246, 0.5); }
+
+@keyframes rec-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.rec-blink { animation: rec-blink 1.4s steps(1) infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 28s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .rec-blink { animation: none; }
+}
